@@ -1,0 +1,220 @@
+import random
+
+# ===========================
+# LOGIN
+# ===========================
+
+while True:
+    name = input("ok, type your name:")
+
+    if name == "Python":
+        print("ok")
+        break
+    elif name == "Coding":
+        print("ok")
+        break
+    else:
+        print("stop dude, get some health before trying to get my acc")
+        exit()
+
+password = input("ok, type your password:")
+
+if password == "1234":
+    print("Welcome to the Game Hub!")
+elif password == "coding-master":
+    print("welcome to the Game Hub!")
+else:
+    print("your password is wrong!")
+    exit()
+
+
+# ===========================
+# TITLE
+# ===========================
+
+print("===================================")
+print("  🔥 WELCOME TO YOUR GAME HUB 🔥   ")
+print("===================================\n")
+
+
+# ===========================
+# CALCULATOR
+# ===========================
+
+def calculator():
+    while True:
+        print("\n--- Calculator Menu ---")
+        option = input("Type 1 to continue or 2 to exit: ")
+
+        if option == "1":
+            print("Let's calculate! 🔥")
+            break
+        elif option == "2":
+            print("Goodbye!")
+            exit()
+
+    num1 = int(input("Enter first number: "))
+    num2 = int(input("Enter second number: "))
+    op = input("Choose + - * /: ")
+
+    if op == "+":
+        print(num1 + num2)
+    elif op == "-":
+        print(num1 - num2)
+    elif op == "*":
+        print(num1 * num2)
+    elif op == "/":
+        print(num1 / num2)
+    else:
+        print("Invalid operation")
+
+
+# ===========================
+# NUMBER GAME (FIXED ONLY)
+# ===========================
+
+def game_number():
+
+    difficulty = input("Choose difficulty (easy / medium / hard): ").lower()
+
+    if difficulty == "easy":
+        max_number = 10
+    elif difficulty == "medium":
+        max_number = 25
+    elif difficulty == "hard":
+        max_number = 50
+    else:
+        print("Invalid difficulty! Defaulting to Easy.")
+        max_number = 10
+
+    number = random.randint(1, max_number)
+    Attempts = 0
+
+    while True:
+        try:
+            guess = int(input(f"What's the number? (1-{max_number}) "))
+            Attempts += 1
+        except:
+            print("Invalid input, type a number")
+            continue
+
+        if guess == number:
+            print("YOU WIN! 🎉")
+            print(f"Attempts: {Attempts}")
+
+            retry = input("Do you want to try again? (y/n) ")
+            if retry == "y":
+                print("Rewinding with a new number! 🎲")
+                number = random.randint(1, max_number)
+                Attempts = 0
+            else:
+                break
+
+        elif guess > number:
+            print("Lower 📉")
+        else:
+            print("Higher 📈")
+
+
+# ===========================
+# RNG GAME (SEU AMIGO ORIGINAL)
+# ===========================
+
+def RNG():
+    rolls = 0
+
+    inventory = {
+        "Noobie": 0,
+        "The Owner": 0,
+        "God": 0,
+        "Secret": 0
+    }
+
+    print("=" * 50)
+    print("🎲 WELCOME TO THE RNG ROLLING GAME 🎲")
+    print("=" * 50)
+    print("Commands:")
+    print(" roll  - Roll for a rarity")
+    print(" stats - View your inventory")
+    print(" exit  - Quit the game")
+    print("=" * 50)
+
+    while True:
+
+        command = input("\n> ").lower().strip()
+
+        if command == "exit":
+            print("\n👋 Thanks for playing!")
+            break
+
+        elif command == "stats":
+            print("\n========== INVENTORY ==========")
+            print(f"🎲 Total Rolls : {rolls}")
+            print(f"Noobie     : {inventory['Noobie']}")
+            print(f"The Owner  : {inventory['The Owner']}")
+            print(f"God        : {inventory['God']}")
+            print(f"Secret     : {inventory['Secret']}")
+            print("===============================\n")
+            continue
+
+        elif command != "roll":
+            print("❌ Unknown command.")
+            continue
+
+        rolls += 1
+
+        if rolls >= 5:
+            chance = random.randint(1, 100)
+        else:
+            chance = random.randint(1, 98)
+
+        print("\n" + "=" * 50)
+
+        if chance <= 89:
+            number = random.randint(10, 10_000)
+            inventory["Noobie"] += 1
+            print(f"Noobie 1 in {number:,}")
+
+        elif chance <= 95:
+            number = random.randint(10_001, 100_000_000)
+            inventory["The Owner"] += 1
+            print("⭐ ⭐ ⭐")
+            print("🎉 CONGRATULATIONS! 🎉")
+            print(f"✨ The Owner 1 in {number:,}")
+            print("⭐ ⭐ ⭐")
+
+        elif chance <= 98:
+            number = random.randint(100_000_001, 100_000_000_000)
+            inventory["God"] += 1
+            print("🌟 GOD ROLL!! 🌟")
+            print(f"⚡ God 1 in {number:,}")
+
+        else:
+            inventory["Secret"] += 1
+            print("💎 SECRET FOUND! 💎")
+
+
+# ===========================
+# MAIN MENU
+# ===========================
+
+while True:
+    print("\n=== MAIN MENU ===")
+    print("1 - Calculator")
+    print("2 - Number Game")
+    print("3 - RNG Game")
+    print("4 - Exit")
+
+    choice = input("Choose an option: ")
+
+    if choice == "1":
+        calculator()
+    elif choice == "2":
+        game_number()
+    elif choice == "3":
+        RNG()
+    elif choice == "4":
+        print("Goodbye! 👋")
+        break
+    else:
+        print("Invalid option")
